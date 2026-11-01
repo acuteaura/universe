@@ -2,6 +2,8 @@
   programs.zed-editor = {
     enable = true;
 
+    package = if pkgs.stdenv.isDarwin then null else pkgs.zed-editor;
+
     extensions = [
       "helm"
       "html"
@@ -9,10 +11,8 @@
       "just"
       "log"
       "make"
-      "mcp-server-github"
       "nix"
       "nu"
-      "postgres-context-server"
       "rose-pine-theme"
       "terraform"
       "toml"
