@@ -11,12 +11,10 @@
       withVencord = true;
     })
 
-    bitwarden-desktop
     cryptsetup
     curl
     dig
     easyeffects
-    fedistar
     ffmpeg
     file
     fish
