@@ -3,7 +3,6 @@
     ../_mixins/browsers.nix
     ../_mixins/containers.nix
     ../_mixins/headless.nix
-    ../_mixins/jetbrains.nix
     ../_mixins/ld.nix
     ../_mixins/python.nix
     ../_mixins/mounts.nix
@@ -13,7 +12,6 @@
     ../_mixins/user-aurelia.nix
 
     ./hardware.nix
-    #./cyac.nix
   ];
 
   # BOOT
