@@ -2,8 +2,7 @@
   lib,
   config,
   ...
-}:
-{
+}: {
   services.handheld-daemon = {
     user = "aurelia";
     enable = true;

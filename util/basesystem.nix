@@ -53,6 +53,8 @@ in
             };
             environment.systemPackages = [pkgs.nix-snowflake-rainbow pkgs.lix-snowflake];
           })
+        ]
+        ++ lib.optionals (home-manager-imports != []) [
           home-manager.nixosModules.home-manager
           (import ./basehm.nix {
             inherit

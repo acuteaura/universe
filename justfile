@@ -1,6 +1,5 @@
 date := `date -u +"%Y-%m-%d %H:%M:%S%z"`
 hostname := `hostname`
-substituters := '--option extra-substituters "https://nyx.chaotic.cx" --option extra-trusted-public-keys "nyx.chaotic.cx-1:HfnXSw4pj95iI/n17rIDy40agHj12WfF+Gqk6SonIT8="'
 
 default:
     @just --list
@@ -10,10 +9,13 @@ push:
     git commit -m "update from {{ hostname }}@{{ date }}" || true
     git push origin HEAD
 
-build *FLAGS:
+build-config HOSTNAME *FLAGS:
+  @just build .#nixosConfigurations.{{ HOSTNAME }}.config.system.build.toplevel {{ FLAGS }}
+
+build INPUT *FLAGS:
     #!/usr/bin/env bash
     set -euo pipefail
-    nix build .#nixosConfigurations.{{ hostname }}.config.system.build.toplevel --log-format internal-json {{ FLAGS }} |& nom --json
+    nix build {{ INPUT }} --log-format internal-json {{ FLAGS }} |& nom --json
     if command -v attic >/dev/null 2>&1 && attic cache info aurelia >/dev/null 2>&1; then
         echo "Pushing to attic cache..."
         attic push aurelia ./result
@@ -21,18 +23,15 @@ build *FLAGS:
         echo "Skipping attic push (attic not configured or cache 'aurelia' not found)"
     fi
 
-rebuild TYPE *FLAGS:
-    @just build {{ FLAGS }}
-    nixos-rebuild {{ TYPE }} --flake . --sudo
-
-install HOSTNAME *FLAGS:
-    nixos-install --flake .#{{ HOSTNAME }} {{ substituters }} {{ FLAGS }}
+rebuild TYPE HOSTNAME *FLAGS:
+    @just build {{ HOSTNAME }} {{ FLAGS }}
+    nix run .#nixos-rebuild-ng -- {{ TYPE }} --flake .{{ HOSTNAME }} --sudo
 
 switch *FLAGS:
-    @just rebuild switch {{ FLAGS }}
+    @just rebuild switch {{ hostname }} {{ FLAGS }}
 
 boot *FLAGS:
-    @just rebuild boot {{ FLAGS }}
+    @just rebuild boot {{ hostname }} {{ FLAGS }}
 
 update:
     #!/usr/bin/env bash
@@ -43,6 +42,19 @@ update:
     fi
     nix flake update
     just push
+
+remote-switch HOSTNAME SSH *FLAGS:
+    @just remote-rebuild switch {{ HOSTNAME }} {{ SSH }} {{ FLAGS }}
+
+remote-boot HOSTNAME SSH *FLAGS:
+    @just remote-rebuild boot {{ HOSTNAME }} {{ SSH }} {{ FLAGS }}
+
+remote-rebuild ACTION HOSTNAME SSH *FLAGS:
+    nix run .#nixos-rebuild-ng -- {{ ACTION }} \
+        --flake .#{{ HOSTNAME }} \
+        --target-host {{ SSH }} \
+        --build-host {{ SSH }} \
+        --no-reexec {{ FLAGS }}
 
 update-dependencies:
     nix flake update nixpkgs home-manager chaotic

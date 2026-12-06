@@ -3,18 +3,22 @@
 
   inputs = {
     # base imports
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # platform
     lanzaboote = {
-      url = "github:nix-community/lanzaboote/v1.0.0";
+      url = "github:nix-community/lanzaboote/v1.2.0";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         rust-overlay.follows = "rust-overlay";
       };
+    };
+    disko = {
+      url = "github:nix-community/disko/latest";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
     # utils
     flake-utils.url = "github:numtide/flake-utils";
@@ -23,6 +27,11 @@
     # tools and apps
     rust-overlay = {
       url = "github:oxalica/rust-overlay";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+    # everything runs on cyberacme
+    cyacrt = {
+      url = "github:makethisright/cy";
       inputs.nixpkgs.follows = "nixpkgs";
     };
   };
@@ -70,6 +79,41 @@
             ./home-manager/shell.nix
             ./home-manager/desktop.nix
             inputs.nix-flatpak.homeManagerModules.nix-flatpak
+          ];
+        };
+        sirpinski = baseSystem {
+          nixos-imports = [
+            nixpkgsConfig
+            self.nixosModules.universe
+            inputs.quadlet.nixosModules.quadlet
+            inputs.disko.nixosModules.disko
+            ./systems/sirpinski
+          ];
+        };
+        perimeter = baseSystem {
+          nixos-imports = [
+            nixpkgsConfig
+            self.nixosModules.universe
+            inputs.disko.nixosModules.disko
+            inputs.cyacrt.nixosModules.default
+            ./systems/perimeter
+          ];
+        };
+        outpost = baseSystem {
+          nixos-imports = [
+            nixpkgsConfig
+            self.nixosModules.universe
+            inputs.disko.nixosModules.disko
+            inputs.cyacrt.nixosModules.default
+            ./systems/outpost
+          ];
+        };
+        bootstrap = baseSystem {
+          nixos-imports = [
+            nixpkgsConfig
+            self.nixosModules.universe
+            inputs.quadlet.nixosModules.quadlet
+            ./systems/bootstrap
           ];
         };
       };
@@ -143,6 +187,11 @@
             ${pkgs.statix}/bin/statix check "$@"
             ${pkgs.deadnix}/bin/deadnix --no-lambda-arg --no-lambda-pattern-names "$@"
           ''}";
+        };
+
+        apps.nixos-rebuild-ng = {
+          type = "app";
+          program = pkgs.lib.getExe pkgs.nixos-rebuild-ng;
         };
 
         devShells.default = pkgs.mkShell {
