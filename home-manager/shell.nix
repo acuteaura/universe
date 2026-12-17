@@ -52,7 +52,7 @@
       lzip
       macchina
       micro
-      minikube
+      #minikube
       minisign
       ncdu
       neovim

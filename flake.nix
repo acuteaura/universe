@@ -108,6 +108,15 @@
             ./systems/outpost
           ];
         };
+        cryo = baseSystem {
+          nixos-imports = [
+            nixpkgsConfig
+            self.nixosModules.universe
+            inputs.disko.nixosModules.disko
+            inputs.cyacrt.nixosModules.default
+            ./systems/cryo
+          ];
+        };
         bootstrap = baseSystem {
           nixos-imports = [
             nixpkgsConfig

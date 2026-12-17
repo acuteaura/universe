@@ -12,5 +12,6 @@
     dataset = "outpost/cyac";
   };
 
+  users.users.aurelia.extraGroups = [ "cyac" ];
   security.acme.acceptTerms = true;
 }

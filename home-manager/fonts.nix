@@ -11,7 +11,7 @@
     michroma
     vegur
     nerd-fonts.iosevka
-    nerd-fonts.ibm-plex
+    nerd-fonts.blex-mono
     victor-mono
   ];
   fonts.fontconfig.enable = true;
