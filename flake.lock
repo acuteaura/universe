@@ -22,11 +22,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796973728,
-        "narHash": "sha256-0TYvgWdfrq+V2FPsd4CnbyvFMCcIV13cZ2CXEi5+eI4=",
+        "lastModified": 1797624344,
+        "narHash": "sha256-Ul3O0pYPwF4tXhVUM5swStSBP3jtI02EKB4kht86mBM=",
         "owner": "makethisright",
         "repo": "cy",
-        "rev": "af68d24db1e40a727ef0b81e02c4a359134a1bde",
+        "rev": "007a6a916cc5ad9e8a94aaa5d5cb4199bcb46d30",
         "type": "github"
       },
       "original": {
