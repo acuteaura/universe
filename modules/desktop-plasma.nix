@@ -40,7 +40,7 @@
         kdePackages.plasma-vault
         kdePackages.powerdevil
         kdePackages.krecorder
-        kio-fuse
+        kdePackages.kio-fuse
 
         kdePackages.qtstyleplugin-kvantum
 

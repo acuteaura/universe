@@ -8,6 +8,7 @@
       builtins.elem (getName pkg) [
         "claude-code"
         "discord"
+        "discord-unwrapped"
         "github-copilot-cli"
         "libvgm"
         "obsidian"

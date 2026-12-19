@@ -37,8 +37,9 @@
     python3Packages.pip
     python3Packages.virtualenv
     scrcpy
-    seafile-client
-    seadrive-gui
+    # seadrive-fuse-3.0.26 is marked broken in nixpkgs
+    #seafile-client
+    #seadrive-gui
     sshfs
     teams-for-linux
     tuba
