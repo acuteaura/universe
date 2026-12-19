@@ -11,6 +11,10 @@
     universe.desktop-base.enable = lib.mkDefault true;
 
     services.desktopManager.gnome.enable = true;
+    services.displayManager = {
+      defaultSession = lib.mkDefault "gnome";
+      gdm.enable = lib.mkDefault true;
+    };
     environment.gnome.excludePackages = with pkgs; [
       gnome-tour
       gnome-music

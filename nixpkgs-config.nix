@@ -6,8 +6,6 @@
     allowUnfree = false;
     allowUnfreePredicate = pkg:
       builtins.elem (getName pkg) [
-        "1password"
-        "1password-cli"
         "claude-code"
         "discord"
         "github-copilot-cli"
@@ -25,6 +23,7 @@
         "reaper"
         "idea"
         "idea-with-plugins"
+        "insync"
         "vivaldi"
       ];
     allowInsecurePredicate = pkg:

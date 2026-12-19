@@ -11,10 +11,13 @@
     universe.desktop-base.enable = lib.mkDefault true;
 
     services.desktopManager.plasma6.enable = true;
-
-    # i hate amdgpu
-    # https://gitlab.freedesktop.org/drm/amd/-/issues/2950
-    environment.sessionVariables.KWIN_DRM_NO_AMS = "1";
+    services.displayManager = {
+      defaultSession = lib.mkDefault "plasma";
+      sddm = {
+        enable = lib.mkDefault true;
+        wayland.enable = lib.mkDefault true;
+      };
+    };
 
     environment.plasma6.excludePackages = with pkgs.kdePackages; [
       elisa
@@ -45,8 +48,7 @@
         clinfo
         mesa-demos
         vulkan-tools
-      ]
-      ++ lib.optional (lib.hasAttr "kwin-effects-better-blur-dx-wayland" pkgs) pkgs.kwin-effects-better-blur-dx-wayland;
+      ];
 
     programs.kdeconnect.enable = true;
     networking.firewall = rec {

@@ -81,6 +81,20 @@
             inputs.nix-flatpak.homeManagerModules.nix-flatpak
           ];
         };
+        nuisance = baseSystem {
+          nixos-imports = [
+            ./systems/nuisance
+            inputs.disko.nixosModules.disko
+            inputs.nix-flatpak.nixosModules.nix-flatpak
+            inputs.lanzaboote.nixosModules.lanzaboote
+            inputs.quadlet.nixosModules.quadlet
+          ];
+          home-manager-imports = [
+            ./home-manager/shell.nix
+            ./home-manager/desktop.nix
+            inputs.nix-flatpak.homeManagerModules.nix-flatpak
+          ];
+        };
         sirpinski = baseSystem {
           nixos-imports = [
             nixpkgsConfig

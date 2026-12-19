@@ -18,12 +18,6 @@
     # Enable base system by default when desktop-base is enabled
     universe.base.enable = lib.mkDefault true;
 
-    # Enable default apps and features by default
-    universe.apps.enable = lib.mkDefault true;
-    universe.games.enable = lib.mkDefault true;
-    universe.emulators.enable = lib.mkDefault true;
-    universe.wine.enable = lib.mkDefault true;
-
     programs.appimage = {
       enable = lib.mkDefault true;
       binfmt = lib.mkDefault false;
@@ -39,15 +33,6 @@
     services.xserver.desktopManager.xterm.enable = lib.mkDefault false;
 
     services.flatpak.enable = lib.mkDefault true;
-
-    services.displayManager = {
-      defaultSession = lib.mkDefault "gnome";
-      sddm = {
-        enable = lib.mkDefault false;
-        wayland.enable = lib.mkDefault false;
-      };
-      gdm.enable = lib.mkDefault true;
-    };
 
     # Enable desktop hardware features
     services.pulseaudio.enable = lib.mkDefault false;
@@ -85,11 +70,6 @@
       epson-escpr2
       epson-escpr
     ]);
-
-    programs._1password.enable = true;
-    programs._1password-gui = {
-      enable = true;
-    };
 
     programs.thunar.enable = lib.mkDefault false;
     programs.thunar.plugins = with pkgs.xfce; [

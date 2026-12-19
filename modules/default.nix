@@ -12,7 +12,6 @@
     ./games.nix
     ./kernel.nix
     ./libvirt.nix
-    ./sunshine
     ./wine.nix
   ];
 }

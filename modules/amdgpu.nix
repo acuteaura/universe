@@ -9,10 +9,6 @@ in {
   options.universe.amdgpu = {
     enable = lib.mkEnableOption "Enable AMD GPU support";
     tools = lib.mkEnableOption "Install AMD GPU tools (radeontop, amdgpu_top, lact)";
-    patches = lib.mkOption {
-      type = with lib.types; listOf path;
-      default = [];
-    };
   };
 
   config = lib.mkIf cfg.enable {
@@ -37,12 +33,5 @@ in {
 
     systemd.packages = lib.mkIf cfg.tools (with pkgs; [lact]);
     systemd.services.lactd.wantedBy = lib.mkIf cfg.tools ["multi-user.target"];
-
-    boot.extraModulePackages = lib.mkIf (cfg.patches != []) [
-      (pkgs.callPackage ./amdgpu-package.nix {
-        inherit (config.boot.kernelPackages) kernel;
-        inherit (cfg) patches;
-      })
-    ];
   };
 }

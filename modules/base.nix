@@ -7,7 +7,7 @@
   options.universe.base.enable = with lib; mkEnableOption "Enable base system configuration" // {default = true;};
 
   config = lib.mkIf config.universe.base.enable {
-    boot.kernelPackages = lib.mkDefault pkgs.linuxPackages_6_15;
+    boot.kernelPackages = lib.mkDefault pkgs.linuxPackages_6_18;
     time.timeZone = lib.mkDefault "Europe/Berlin";
     systemd.coredump.enable = lib.mkDefault true;
     zramSwap.enable = lib.mkDefault true;
@@ -113,9 +113,7 @@
       fzf
       ripgrep
       sd
-      tmux
       zellij
-      zstd
 
       ghostty.terminfo
     ];

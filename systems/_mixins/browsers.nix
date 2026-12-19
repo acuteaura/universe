@@ -17,10 +17,4 @@
 
   environment.etc."opt/chrome/policies/managed/chrome.json".text =
     builtins.toJSON constants.browserPolicy.chrome;
-
-  environment.etc."1password/custom_allowed_browsers" = {
-    text = ''
-    '';
-    mode = "0755";
-  };
 }
