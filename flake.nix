@@ -226,6 +226,11 @@
           program = pkgs.lib.getExe pkgs.nixos-rebuild-ng;
         };
 
+        apps.niks3 = {
+          type = "app";
+          program = pkgs.lib.getExe pkgs.niks3;
+        };
+
         devShells.default = pkgs.mkShell {
           buildInputs = with pkgs; [
             alejandra

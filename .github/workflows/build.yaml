@@ -14,14 +14,6 @@ jobs:
       - name: Install Lix
         uses: canidae-solutions/lix-quick-install-action@v4
 
-      - name: Setup Attic cache
-        if: vars.ATTIC_ENDPOINT != ''
-        uses: ./.github/actions/setup-attic
-        with:
-          endpoint: ${{ vars.ATTIC_ENDPOINT }}
-          token: ${{ secrets.ATTIC_TOKEN }}
-          cache: public
-
       - name: Build NixOS configurations
         run: |
           nix build --out-link result \
@@ -53,7 +45,7 @@ jobs:
           trap 'rm -f "$TOKEN_FILE"' EXIT
           chmod 600 "$TOKEN_FILE"
           printf '%s' "$NIKS3_AUTH_TOKEN" > "$TOKEN_FILE"
-          nix run github:Mic92/niks3 -- push \
+          nix run .#niks3 -- push \
             --server-url "$NIKS3_ENDPOINT" \
             --auth-token-path "$TOKEN_FILE" \
             result*
