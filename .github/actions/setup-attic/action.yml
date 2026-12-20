@@ -23,5 +23,5 @@ runs:
         ATTIC_TOKEN: ${{ inputs.token }}
         ATTIC_CACHE: ${{ inputs.cache }}
       run: |
-        nix run nixpkgs#attic-client -- login default "$ATTIC_ENDPOINT" --token "$ATTIC_TOKEN"
+        nix run nixpkgs#attic-client -- login default "$ATTIC_ENDPOINT" "$ATTIC_TOKEN"
         nix run nixpkgs#attic-client -- use "default:$ATTIC_CACHE"

@@ -5,9 +5,14 @@ default:
     @just --list
 
 push:
+    #!/usr/bin/env bash
+    set -euo pipefail
     git add .
     git commit -m "update from {{ hostname }}@{{ date }}" || true
-    git push origin HEAD
+    for remote in $(git remote); do
+        echo "Pushing to ${remote}..."
+        git push "${remote}" HEAD
+    done
 
 build-config HOSTNAME *FLAGS:
   @just build .#nixosConfigurations.{{ HOSTNAME }}.config.system.build.toplevel {{ FLAGS }}
