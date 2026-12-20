@@ -16,9 +16,9 @@ build INPUT *FLAGS:
     #!/usr/bin/env bash
     set -euo pipefail
     nix build {{ INPUT }} --log-format internal-json {{ FLAGS }} |& nom --json
-    if command -v attic >/dev/null 2>&1 && attic cache info aurelia >/dev/null 2>&1; then
+    if command -v attic >/dev/null 2>&1 && attic cache info public >/dev/null 2>&1; then
         echo "Pushing to attic cache..."
-        attic push aurelia ./result
+        attic push public ./result
     else
         echo "Skipping attic push (attic not configured or cache 'aurelia' not found)"
     fi
@@ -81,11 +81,11 @@ home-manager *FLAGS:
     esac
     echo "Using homeConfigurations.${hm_config}"
     nix build ".#homeConfigurations.${hm_config}.activationPackage" --log-format internal-json {{ FLAGS }} |& nom --json
-    if command -v attic >/dev/null 2>&1 && attic cache info aurelia >/dev/null 2>&1; then
+    if command -v attic >/dev/null 2>&1 && attic cache info public >/dev/null 2>&1; then
         echo "Pushing to attic cache..."
-        attic push aurelia ./result
+        attic push public ./result
     else
-        echo "Skipping attic push (attic not configured or cache 'aurelia' not found)"
+        echo "Skipping attic push (attic not configured or cache 'public' not found)"
     fi
     ./result/activate
 

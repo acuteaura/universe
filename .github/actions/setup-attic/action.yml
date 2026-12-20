@@ -11,7 +11,7 @@ inputs:
   cache:
     description: Cache name
     required: false
-    default: aurelia
+    default: public
 
 runs:
   using: composite

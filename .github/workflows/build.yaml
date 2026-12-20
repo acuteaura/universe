@@ -1,0 +1,42 @@
+name: Build & Push to Attic
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: blacksmith-4vcpu-ubuntu-2404
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Lix
+        uses: canidae-solutions/lix-quick-install-action@v4
+
+      - name: Setup Attic cache
+        uses: ./.github/actions/setup-attic
+        with:
+          endpoint: ${{ vars.ATTIC_ENDPOINT }}
+          token: ${{ secrets.ATTIC_TOKEN }}
+          cache: public
+      
+      - name: Run linters
+        run: nix run .#lint -- .
+
+      - name: Build NixOS configurations
+        run: |
+          nix build --out-link result \
+            .#nixosConfigurations.nuisance.config.system.build.toplevel \
+            .#nixosConfigurations.chariot.config.system.build.toplevel \
+            .#nixosConfigurations.sirpinski.config.system.build.toplevel \
+            .#nixosConfigurations.perimeter.config.system.build.toplevel \
+            .#nixosConfigurations.outpost.config.system.build.toplevel \
+            .#nixosConfigurations.cryo.config.system.build.toplevel \
+            .#nixosConfigurations.bootstrap.config.system.build.toplevel
+
+      - name: Push to Attic cache
+        if: github.event_name != 'pull_request'
+        env:
+          ATTIC_TOKEN: ${{ secrets.ATTIC_TOKEN }}
+        run: nix run nixpkgs#attic-client -- push default:public result*
