@@ -1,8 +1,8 @@
 _: let
   # Pin to a persistent /dev/disk/by-id/ path so disko cannot accidentally
   # target the Windows drive when device enumeration changes.
-  # Find the exact ID on the target machine with: ls -l /dev/disk/by-id/
-  targetDisk = "/dev/disk/by-id/REPLACE_WITH_NUISANCE_DISK_ID";
+  # Lexar SSD NM790 4TB (verify on live ISO with: ls -l /dev/disk/by-id/ | grep -i nm790)
+  targetDisk = "/dev/disk/by-id/nvme-eui.0000000623072487caf25b032000055c";
 in {
   boot.initrd.availableKernelModules = ["nvme" "thunderbolt" "xhci_pci" "ahci" "usbhid" "usb_storage" "sd_mod" "sr_mod"];
   boot.initrd.kernelModules = ["amdgpu"];
