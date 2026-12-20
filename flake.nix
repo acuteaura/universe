@@ -1,6 +1,15 @@
 {
   description = "aurelia's universe flake";
 
+  nixConfig = {
+    extra-substituters = [
+      "https://f003.backblazeb2.com/file/cache-nullvoid-space"
+    ];
+    extra-trusted-public-keys = [
+      "cache.nullvoid.space-1:pAkNMD97vGB4xbqjJvdvAysNpNOOyvwAere4ZovYyks="
+    ];
+  };
+
   inputs = {
     # base imports
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";

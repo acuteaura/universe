@@ -15,18 +15,12 @@ push:
     done
 
 build-config HOSTNAME *FLAGS:
-  @just build .#nixosConfigurations.{{ HOSTNAME }}.config.system.build.toplevel {{ FLAGS }}
+    @just build .#nixosConfigurations.{{ HOSTNAME }}.config.system.build.toplevel {{ FLAGS }}
 
 build INPUT *FLAGS:
     #!/usr/bin/env bash
     set -euo pipefail
-    nix build {{ INPUT }} --log-format internal-json {{ FLAGS }} |& nom --json
-    if command -v attic >/dev/null 2>&1 && attic cache info public >/dev/null 2>&1; then
-        echo "Pushing to attic cache..."
-        attic push public ./result
-    else
-        echo "Skipping attic push (attic not configured or cache 'aurelia' not found)"
-    fi
+    nix build --accept-flake-config {{ INPUT }} --log-format internal-json {{ FLAGS }} |& nom --json
 
 rebuild TYPE HOSTNAME *FLAGS:
     @just build {{ HOSTNAME }} {{ FLAGS }}
@@ -59,7 +53,9 @@ remote-rebuild ACTION HOSTNAME SSH *FLAGS:
         --flake .#{{ HOSTNAME }} \
         --target-host {{ SSH }} \
         --build-host {{ SSH }} \
-        --no-reexec {{ FLAGS }}
+        --no-reexec \
+        --accept-flake-config \
+        {{ FLAGS }}
 
 update-dependencies:
     nix flake update nixpkgs home-manager chaotic
@@ -85,13 +81,7 @@ home-manager *FLAGS:
             ;;
     esac
     echo "Using homeConfigurations.${hm_config}"
-    nix build ".#homeConfigurations.${hm_config}.activationPackage" --log-format internal-json {{ FLAGS }} |& nom --json
-    if command -v attic >/dev/null 2>&1 && attic cache info public >/dev/null 2>&1; then
-        echo "Pushing to attic cache..."
-        attic push public ./result
-    else
-        echo "Skipping attic push (attic not configured or cache 'public' not found)"
-    fi
+    just build ".#homeConfigurations.${hm_config}.activationPackage"
     ./result/activate
 
 check:
