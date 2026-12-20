@@ -23,11 +23,11 @@
         "nixpkgs-tools": "nixpkgs-tools"
       },
       "locked": {
-        "lastModified": 1797715915,
-        "narHash": "sha256-5dYicc33IGBGq8GqiKfAKaaM84LZVr06+uSjT3rpNDA=",
+        "lastModified": 1797763431,
+        "narHash": "sha256-uo4BqHYK/lq2M/9OqHMOzE8xlvgCFBZpaAH85UR2I3c=",
         "owner": "makethisright",
         "repo": "cy",
-        "rev": "bfe7c5ae221281f1f0f335fad73aa829641569bd",
+        "rev": "851c5cf21930fd5a51b1fcfdb7b14dea28f0b7a0",
         "type": "github"
       },
       "original": {
