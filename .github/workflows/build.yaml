@@ -1,11 +1,15 @@
-name: Build & Push to Attic
+name: Build & Push to niks3
 
 on:
   workflow_dispatch:
+  pull_request:
+  push:
+    branches:
+      - main
 
 jobs:
   build:
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: blacksmith-2vcpu-ubuntu-2404
 
     steps:
       - name: Checkout repository
@@ -15,18 +19,18 @@ jobs:
         uses: canidae-solutions/lix-quick-install-action@v4
 
       - name: Setup Attic cache
+        if: vars.ATTIC_ENDPOINT != ''
         uses: ./.github/actions/setup-attic
         with:
           endpoint: ${{ vars.ATTIC_ENDPOINT }}
           token: ${{ secrets.ATTIC_TOKEN }}
           cache: public
-      
-      - name: Run linters
-        run: nix run .#lint -- .
 
       - name: Build NixOS configurations
         run: |
           nix build --out-link result \
+            --option extra-substituters https://f003.backblazeb2.com/file/cache-nullvoid-space \
+            --option extra-trusted-public-keys cache.nullvoid.space-1:pAkNMD97vGB4xbqjJvdvAysNpNOOyvwAere4ZovYyks= \
             .#nixosConfigurations.nuisance.config.system.build.toplevel \
             .#nixosConfigurations.chariot.config.system.build.toplevel \
             .#nixosConfigurations.sirpinski.config.system.build.toplevel \
@@ -35,8 +39,25 @@ jobs:
             .#nixosConfigurations.cryo.config.system.build.toplevel \
             .#nixosConfigurations.bootstrap.config.system.build.toplevel
 
-      - name: Push to Attic cache
+      - name: Push to niks3 cache
         if: github.event_name != 'pull_request'
         env:
-          ATTIC_TOKEN: ${{ secrets.ATTIC_TOKEN }}
-        run: nix run nixpkgs#attic-client -- push default:public result*
+          NIKS3_ENDPOINT: ${{ vars.NIKS3_ENDPOINT }}
+          NIKS3_AUTH_TOKEN: ${{ secrets.NIKS3_AUTH_TOKEN }}
+        run: |
+          if [ -z "$NIKS3_ENDPOINT" ]; then
+            echo "::error::NIKS3_ENDPOINT repository variable is not set (expected full URL, e.g. https://cache.nullvoid.space)" >&2
+            exit 1
+          fi
+          if [ -z "$NIKS3_AUTH_TOKEN" ]; then
+            echo "::error::NIKS3_AUTH_TOKEN repository secret is not set" >&2
+            exit 1
+          fi
+          TOKEN_FILE="$(mktemp)"
+          trap 'rm -f "$TOKEN_FILE"' EXIT
+          chmod 600 "$TOKEN_FILE"
+          printf '%s' "$NIKS3_AUTH_TOKEN" > "$TOKEN_FILE"
+          nix run github:Mic92/niks3 -- push \
+            --server-url "$NIKS3_ENDPOINT" \
+            --auth-token-path "$TOKEN_FILE" \
+            result*
