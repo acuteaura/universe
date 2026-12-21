@@ -1,4 +1,8 @@
-{pkgs, ...}: {
+{
+  lib,
+  pkgs,
+  ...
+}: {
   imports = [
     #./creative.nix
     ./flatpak.nix
@@ -44,6 +48,10 @@
     teams-for-linux
     tuba
     usbutils
+    uv
+    (writeShellScriptBin "hf" ''
+      exec ${lib.getExe' pkgs.uv "uvx"} --from huggingface_hub hf "$@"
+    '')
     via
     vivaldi
     vlc
@@ -61,5 +69,9 @@
     #     obs-pipewire-audio-capture
     #   ];
     # })
+  ];
+
+  home.sessionPath = [
+    "$HOME/.local/bin"
   ];
 }
