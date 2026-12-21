@@ -23,8 +23,8 @@ build INPUT *FLAGS:
     nix build --accept-flake-config {{ INPUT }} --log-format internal-json {{ FLAGS }} |& nom --json
 
 rebuild TYPE HOSTNAME *FLAGS:
-    @just build {{ HOSTNAME }} {{ FLAGS }}
-    nix run .#nixos-rebuild-ng -- {{ TYPE }} --flake .{{ HOSTNAME }} --sudo
+    @just build-config {{ HOSTNAME }} {{ FLAGS }}
+    nix run .#nixos-rebuild-ng -- {{ TYPE }} --flake .#{{ HOSTNAME }} --sudo
 
 switch *FLAGS:
     @just rebuild switch {{ hostname }} {{ FLAGS }}

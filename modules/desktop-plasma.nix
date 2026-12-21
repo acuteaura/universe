@@ -22,7 +22,6 @@
     environment.plasma6.excludePackages = with pkgs.kdePackages; [
       elisa
       kdepim-runtime
-      konsole
       oxygen
       plasma-browser-integration
     ];

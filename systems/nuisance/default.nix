@@ -1,4 +1,4 @@
-{...}: {
+{pkgs, ...}: {
   imports = [
     ../_mixins/browsers.nix
     ../_mixins/containers.nix
@@ -28,7 +28,15 @@
     kernel.enable = true;
     desktop-plasma.enable = true;
     amdgpu.enable = true;
+    games.enable = true;
   };
+
+  environment.systemPackages = with pkgs; [
+    (llama-cpp.override {
+      rocmSupport = true;
+      vulkanSupport = true;
+    })
+  ];
 
   # Network
   networking = {
