@@ -34,6 +34,13 @@
     quadlet.url = "github:SEIAROTg/quadlet-nix";
     nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=v0.7.0";
     # tools and apps
+    helium = {
+      url = "github:schembriaiden/helium-browser-nix-flake";
+      inputs = {
+        nixpkgs.follows = "nixpkgs";
+        utils.follows = "flake-utils";
+      };
+    };
     rust-overlay = {
       url = "github:oxalica/rust-overlay";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -63,6 +70,7 @@
       inherit (nixpkgs.lib) getName;
       extraOverlays = [
         packageOverlay
+        inputs.helium.overlays.default
       ];
     };
 
