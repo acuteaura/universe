@@ -30,6 +30,10 @@
     amdgpu.enable = true;
     apps.enable = true;
     games.enable = true;
+    sunshine = {
+      enable = true;
+      user = "aurelia";
+    };
   };
 
   environment.systemPackages = with pkgs; [
