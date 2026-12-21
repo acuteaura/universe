@@ -28,6 +28,7 @@
     kernel.enable = true;
     desktop-plasma.enable = true;
     amdgpu.enable = true;
+    apps.enable = true;
     games.enable = true;
   };
 

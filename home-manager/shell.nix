@@ -1,4 +1,8 @@
-{pkgs, ...}: {
+{
+  lib,
+  pkgs,
+  ...
+}: {
   home.packages = with pkgs;
     [
       (azure-cli.withExtensions [])
@@ -115,4 +119,10 @@
     enableFishIntegration = true;
     enableZshIntegration = true;
   };
+
+  nix.package = lib.mkDefault pkgs.lix;
+  nix.settings.experimental-features = lib.mkDefault [
+    "nix-command"
+    "flakes"
+  ];
 }
