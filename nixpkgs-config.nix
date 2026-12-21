@@ -11,6 +11,8 @@
         "discord-unwrapped"
         "github-copilot-cli"
         "libvgm"
+        "lsfg-vk"
+        "lsfg-vk-ui"
         "obsidian"
         "rose-pine-kvantum"
         "steam"
