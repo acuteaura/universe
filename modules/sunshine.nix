@@ -227,6 +227,9 @@ in {
       enable = true;
       settings = {
         capture = "kwin";
+        # The Vulkan encoder sends black frames on Mesa 26.3:
+        # https://github.com/SunshineStream/Sunshine/pull/6156
+        encoder = "vaapi";
         output_name = outputName;
         global_prep_cmd = builtins.toJSON [
           {
