@@ -14,9 +14,4 @@ in {
     fsType = "cifs";
     options = ["${automount_opts},credentials=/etc/nixos/smb-secrets,uid=1000,gid=1000"];
   };
-  fileSystems."/media/taildrive" = {
-    device = "http://100.100.100.100:808";
-    fsType = "davfs";
-    options = ["${automount_opts},uid=1000,gid=1000"];
-  };
 }
